@@ -1,8 +1,18 @@
-# Makefile for Worksheet 2 Part 1 (Tiny OS)
+# Makefile for Worksheet 2 (Tiny OS, parts 1 and 2)
 # Recipe lines MUST start with a real TAB.
 
 # loader.o MUST be first so the multiboot header is at the start of .text
-OBJECTS = source/loader.o source/functions.o source/kmain.o drivers/io.o drivers/frame_buffer.o
+OBJECTS = source/loader.o \
+	source/functions.o \
+	source/kmain.o \
+	drivers/io.o \
+	drivers/frame_buffer.o \
+	drivers/pic.o \
+	drivers/interrupts.o \
+	drivers/interrupt_handlers.o \
+	drivers/interrupt_asm.o \
+	drivers/hardware_interrupt_enabler.o \
+	drivers/keyboard.o
 
 CC = gcc
 # -I.            : #include paths start at the repo root ("drivers/...", "source/...")
