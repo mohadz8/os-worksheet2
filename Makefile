@@ -2,7 +2,7 @@
 # Recipe lines MUST start with a real TAB.
 
 # loader.o MUST be first so the multiboot header is at the start of .text
-OBJECTS = source/loader.o
+OBJECTS = source/loader.o source/functions.o
 
 CC = gcc
 # -I.            : #include paths start at the repo root ("drivers/...", "source/...")
