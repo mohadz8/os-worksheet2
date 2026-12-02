@@ -2,7 +2,7 @@
 # Recipe lines MUST start with a real TAB.
 
 # loader.o MUST be first so the multiboot header is at the start of .text
-OBJECTS = source/loader.o source/functions.o
+OBJECTS = source/loader.o source/functions.o source/kmain.o drivers/io.o drivers/frame_buffer.o
 
 CC = gcc
 # -I.            : #include paths start at the repo root ("drivers/...", "source/...")
@@ -45,9 +45,9 @@ run: os.iso
 	qemu-system-i386 -nographic -boot d -cdrom os.iso -m 32 -d cpu -D logQ.txt
 
 # Task 3: show the framebuffer in the terminal. Quit from another terminal:
-#   telnet localhost 45454   then type   quit
+#   telnet localhost 47391   then type   quit
 run-curses: os.iso
-	qemu-system-i386 -display curses -monitor telnet::45454,server,nowait \
+	qemu-system-i386 -display curses -monitor telnet::47391,server,nowait \
 	    -serial mon:stdio -boot d -cdrom os.iso -m 32 -d cpu -D logQ.txt
 
 # pattern rules: how to turn any .c / .asm / .s file into a .o file

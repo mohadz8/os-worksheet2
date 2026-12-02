@@ -1,10 +1,11 @@
 ; loader.asm - entry point of the kernel. GRUB jumps to the label "loader".
-; Worksheet 2 Part 1, Tasks 1-2.
+; Worksheet 2 Part 1, Tasks 1-3.
 
 global loader                           ; the entry symbol for ELF (named in link.ld)
 extern sum_of_three                     ; Task 2: C functions in source/functions.c
 extern max_of_three
 extern factorial
+extern kmain                            ; Task 3: C kernel main in source/kmain.c
 
 MAGIC_NUMBER      equ 0x1BADB002        ; multiboot magic number GRUB looks for
 FLAGS             equ 0x0               ; multiboot flags (we need no extra info from GRUB)
@@ -50,6 +51,9 @@ loader:
     call factorial                      ; eax = 120 = 0x78
     add esp, 4
     mov edi, eax                        ; keep result in edi (callee-saved too)
+
+    ; ---- Task 3: hand over to the C kernel ----
+    call kmain                          ; draws the framebuffer test screen
 
     mov eax, 0xCAFEBABE                 ; put the marker back so the log ends with it
 .loop:
