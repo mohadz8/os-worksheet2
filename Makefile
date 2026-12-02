@@ -5,6 +5,9 @@
 OBJECTS = source/loader.o \
 	source/functions.o \
 	source/kmain.o \
+	source/kstring.o \
+	source/fb_test.o \
+	source/terminal.o \
 	drivers/io.o \
 	drivers/frame_buffer.o \
 	drivers/pic.o \

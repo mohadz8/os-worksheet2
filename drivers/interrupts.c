@@ -11,10 +11,6 @@
 struct IDTDescriptor idt_descriptors[INTERRUPTS_DESCRIPTOR_COUNT];
 struct IDT idt;
 
-/* How many characters have been typed since the last Enter, so Backspace can't
- * delete the line above (or the banner). */
-static u32int typed_on_line = 0;
-
 void interrupts_init_descriptor(s32int index, u32int address)
 {
     idt_descriptors[index].offset_high = (address >> 16) & 0xFFFF; /* offset bits 16..31 */
@@ -62,21 +58,9 @@ void interrupt_handler(__attribute__((unused)) struct cpu_state cpu, u32int inte
         case INTERRUPTS_KEYBOARD:
             while (inb(KEYBOARD_STATUS_PORT) & 1) {     /* read every waiting scan code */
                 key = keyboard_handle_scan_code(keyboard_read_scan_code());
-                if (key == '\b') {
-                    if (typed_on_line > 0) {            /* nothing typed yet: ignore */
-                        typed_on_line--;
-                        fb_backspace();                 /* remove the last character */
-                    }
-                } else if (key == '\n') {
-                    typed_on_line = 0;
-                    fb_newline();                       /* Enter: start a new line */
-                } else if (key == KEY_ESCAPE) {
-                    typed_on_line = 0;
-                    fb_clear();                         /* Esc: clear the screen */
-                } else if (key >= ' ' && key <= '~') {
-                    typed_on_line++;
-                    fb_write_char((char) key);          /* printable character */
-                }                                       /* 0, Tab, arrows: ignored here */
+                if (key != 0) {
+                    keyboard_buffer_put(key);           /* Part 2: store it for getc/readline */
+                }
             }
             pic_acknowledge(interrupt);                 /* EOI, or the PIC sends no more IRQs */
             break;
