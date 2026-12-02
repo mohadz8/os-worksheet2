@@ -1,0 +1,6 @@
+# build output - rebuilt by make, never commit
+*.o
+kernel.elf
+os.iso
+iso/boot/kernel.elf
+logQ.txt
